@@ -1,56 +1,148 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>For Meera ✨</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>For Sahana ❤️ | Happy New Year 2027</title>
+  <meta name="description" content="A little universe of New Year wishes, created for Sahana." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:wght@400;600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div class="ambient" aria-hidden="true"></div>
+  <div class="floating-layer" id="floatingLayer" aria-hidden="true"></div>
+  <canvas id="fireworks" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="For Sahana home">For Sahana <span>❤️</span></a>
+    <nav aria-label="Journey pages">
+      <a href="#special">Wishes</a>
+      <a href="#gallery">Highlights</a>
+      <a href="#reasons">100 Hopes</a>
+      <a href="#letter">Letter</a>
+      <a href="#finale">Finale</a>
+    </nav>
+    <div class="controls">
+      <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark mode">☾</button>
+      <button id="musicToggle" class="music-btn" type="button" aria-label="Play a little celebration melody"><span></span> Music</button>
+    </div>
+  </header>
+
   <main>
-    <div class="floating" aria-hidden="true"></div>
-    <div class="confetti" aria-hidden="true"></div>
-    <aside class="sidebar">
-      <div class="brand">✨ <span>Meera's Day</span></div>
-      <nav aria-label="Surprise pages">
-        <button class="active" data-page="welcome">🎁 Open Surprise</button>
-        <button data-page="love">💖 Love Notes</button>
-        <button data-page="memories">📸 Memory Lane</button>
-        <button data-page="reasons">⭐ Why You Shine</button>
-        <button data-page="letter">💌 Secret Letter</button>
-        <button data-page="wish">🌸 Make a Wish</button>
-      </nav>
-      <button class="music" id="sprinkle">🎵 Sprinkle Joy</button>
-    </aside>
-    <section class="stage">
-      <div class="glass hero-card">
-        <div class="eyebrow">✨ A little universe made just for</div>
-        <h1>Meera</h1>
-        <p class="rotating-note" id="rotating-note">“Your smile can turn an ordinary day into a tiny festival.”</p>
+    <section id="home" class="hero panel full-page">
+      <p class="eyebrow">A little universe of new beginnings</p>
+      <h1>Dear Sahana,</h1>
+      <div class="typewriter" data-text="A new year is beginning, and I hope it brings you a thousand reasons to smile."></div>
+      <p>May 2027 bring you beautiful surprises, peaceful days, and memories worth keeping forever.</p>
+      <p>Whatever this year has waiting for you, I hope it is kind to your heart.</p>
+      <p class="signature">Here's to a beautiful 2027. ❤️</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#special">Begin the celebration</a>
+        <button class="btn surprise" id="firstSurprise" type="button">Open your first wish</button>
       </div>
-      <section class="panel page active" id="welcome">
-        <button class="gift-box" id="gift" aria-label="Open Meera's surprise gift"><span class="lid"></span><span class="box">🎁</span></button>
-        <h2 id="gift-title">Tap the gift, Meera</h2>
-        <p id="gift-copy">A pocket-sized celebration is waiting for the sweetest friend.</p>
-        <button class="primary" data-go="love">Start the happy tour</button>
-      </section>
-      <section class="panel page grid-notes" id="love"></section>
-      <section class="panel page timeline" id="memories"></section>
-      <section class="panel page reasons" id="reasons"></section>
-      <section class="panel page letter" id="letter">
-        <h2>Dear Meera,</h2>
-        <p>If this little website could hug you, it absolutely would. Thank you for being the kind of person who makes life feel warmer, funnier, and more meaningful. You are rare in the best way.</p>
-        <p>Whenever you need a reminder, come back here: you are appreciated, adored, and cheered for more than words can hold.</p>
-        <strong>With lots and lots of love, always. ✨</strong>
-      </section>
-      <section class="panel page wish" id="wish">
-        <div class="big-icon">🌸</div><h2>Send a wish into the sparkle sky</h2>
-        <textarea id="wish-text" placeholder="Write one beautiful wish for yourself..."></textarea>
-        <button class="primary" id="release">✈️ Release Wish</button>
-        <p class="sent" id="sent" hidden></p>
-      </section>
+      <div class="surprise-box" id="surpriseBox">May every new sunrise bring fresh hope, every challenge make you stronger, and every day give you something to be grateful for. ✨</div>
+    </section>
+
+    <section id="special" class="panel page">
+      <p class="eyebrow">A few wishes for you</p>
+      <h2>May this year be wonderful</h2>
+      <p class="section-intro">Tap each glowing card to reveal a wish for your year ahead.</p>
+      <div class="special-grid">
+        <button class="reveal-card" data-message="May your days be filled with genuine happiness, the kind that stays even after the moment has passed."><span>More happiness</span></button>
+        <button class="reveal-card" data-message="May you find the courage to begin everything your heart has been quietly dreaming about."><span>Brave beginnings</span></button>
+        <button class="reveal-card" data-message="May peace find you in the middle of busy days and remind you to breathe and enjoy the present."><span>Inner peace</span></button>
+        <button class="reveal-card" data-message="May the people around you appreciate your heart and give you the same kindness you offer them."><span>Good people</span></button>
+        <button class="reveal-card" data-message="May 2027 surprise you with opportunities, laughter, growth, and moments more beautiful than you imagined."><span>Beautiful surprises</span></button>
+      </div>
+    </section>
+
+    <section id="gallery" class="panel page gallery-page">
+      <p class="eyebrow">A little celebration</p>
+      <h2>Moments to look forward to</h2>
+      <div class="gallery-layout">
+        <div class="polaroid-wall">
+          <figure class="polaroid"><div class="photo gradient-one">2027</div><figcaption>Fresh beginnings</figcaption></figure>
+          <figure class="polaroid tilt"><div class="photo gradient-two">✨</div><figcaption>Golden moments</figcaption></figure>
+          <figure class="polaroid"><div class="photo gradient-three">❤️</div><figcaption>More laughter</figcaption></figure>
+        </div>
+        <div class="carousel" aria-label="Rotating New Year wishes">
+          <div class="carousel-ring"><span>Dreams</span><span>Growth</span><span>Joy</span><span>Magic</span></div>
+        </div>
+      </div>
+      <div class="memory-extras">
+        <button class="voice-note" type="button">▶ A little message for you</button>
+        <button class="envelope" type="button" data-note="A new chapter is waiting for you. I hope you fill it with courage, laughter, and things that make your heart feel alive.">Open your first note ✉</button>
+        <button class="envelope" type="button" data-note="No matter how busy life gets, I hope you always make time for yourself, your dreams, and the little things that make you happy.">Open another note ✉</button>
+      </div>
+      <p id="noteReveal" class="note-reveal"></p>
+    </section>
+
+    <section id="reasons" class="panel page">
+      <p class="eyebrow">100 little hopes</p>
+      <h2>One hundred wishes for 2027</h2>
+      <p class="section-intro">Each card holds a little hope for the year ahead. Open them one by one.</p>
+      <div id="reasonsGrid" class="reasons-grid"></div>
+    </section>
+
+    <section id="letter" class="panel page letter-page">
+      <p class="eyebrow">A note from the heart</p>
+      <h2>A letter for your new year</h2>
+      <article class="letter">
+        <p>Dear Sahana,</p>
+        <p>As 2027 begins, I just want to wish you a year that feels lighter, brighter, and kinder than the one before. I hope you get closer to your dreams, discover new reasons to smile, and find happiness in even the smallest moments.</p>
+        <p>May you never doubt your strength, your worth, or how much goodness you deserve. I hope this year gives you beautiful memories, meaningful experiences, and countless reasons to feel proud of yourself.</p>
+        <p>Happy New Year, Sahana. May 2027 be truly special for you. ❤️</p>
+      </article>
+    </section>
+
+    <section id="timeline" class="panel page">
+      <p class="eyebrow">A fresh chapter</p>
+      <h2>Your 2027 story</h2>
+      <div class="timeline">
+        <div><strong>New beginnings</strong><span>Give yourself permission to start again.</span></div>
+        <div><strong>Big little dreams</strong><span>Take small steps towards the things you want.</span></div>
+        <div><strong>Unexpected happiness</strong><span>Leave room for lovely surprises along the way.</span></div>
+        <div><strong>Strength and growth</strong><span>Be proud of every lesson and every little victory.</span></div>
+        <div><strong>A beautiful December</strong><span>Look back and smile at how far you have come.</span></div>
+      </div>
+    </section>
+
+    <section id="wish-tree" class="panel page tree-page">
+      <p class="eyebrow">Make a little wish</p>
+      <h2>The wish tree</h2>
+      <div class="tree" aria-label="Magical New Year wish tree">
+        <div class="trunk"></div>
+        <button class="leaf l1" data-wish="May you find happiness in the little things."></button>
+        <button class="leaf l2" data-wish="May your biggest dreams find their way to you."></button>
+        <button class="leaf l3" data-wish="May your heart always feel peaceful and safe."></button>
+        <button class="leaf l4" data-wish="May you meet wonderful people and find beautiful opportunities."></button>
+        <button class="leaf l5" data-wish="May you have the courage to become everything you wish to be."></button>
+      </div>
+      <p id="wishReveal" class="wish-reveal">Click a glowing leaf to reveal a wish.</p>
+    </section>
+
+    <section id="secret" class="panel page secret-page">
+      <p class="eyebrow">One last little secret</p>
+      <h2>Ready for a New Year secret?</h2>
+      <button id="secretButton" class="btn primary" type="button">Tell me the secret</button>
+      <p id="secretText" class="secret-text">You deserve a year as wonderful as the happiness you bring into the lives of others. ✨</p>
+    </section>
+
+    <section id="finale" class="panel full-page finale">
+      <p class="eyebrow">A brand-new beginning</p>
+      <h2>Happy New Year, Sahana!</h2>
+      <p>May 2027 be full of laughter, love, growth, good health, and unforgettable moments.</p>
+      <p>May life surprise you in the most beautiful ways.</p>
+      <p>Keep shining, keep dreaming, and never stop being you.</p>
+      <p class="signature">Wishing you the happiest 2027. ❤️</p>
+      <p class="heart-beat">✨</p>
+      <button id="confettiButton" class="btn surprise" type="button">Celebrate 2027</button>
     </section>
   </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="script.js"></script>
 </body>
 </html>
